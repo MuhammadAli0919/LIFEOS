@@ -1,0 +1,390 @@
+:root {
+  --bg: #000000;
+  --green: #00ff00;
+  --cyan: #00f0ff;
+  --amber: #ffb000;
+  --red: #ff2b2b;
+  --panel: rgba(5, 20, 16, 0.82);
+  --panel-strong: rgba(0, 10, 16, 0.92);
+  --border: rgba(0, 240, 255, 0.35);
+  --text: #d6ffeb;
+  --muted: #6d8d84;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  width: 100%;
+  background: radial-gradient(circle at top, rgba(0, 240, 255, 0.08), transparent 45%), var(--bg);
+  color: var(--text);
+  font-family: 'Share Tech Mono', 'Courier New', monospace;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+canvas#matrix {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+body::before {
+  content: 'ALPHA TEAM ISI PAKISTAN';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(0, 255, 0, 0.05);
+  font-size: clamp(140px, 18vw, 260px);
+  font-weight: 900;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  transform: rotate(-18deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+.page-wrapper {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 16px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  background: linear-gradient(90deg, rgba(0, 10, 14, 0.95), rgba(0, 20, 24, 0.90));
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brand .status {
+  color: var(--cyan);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.brand .accent {
+  color: var(--green);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+}
+
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.nav-link, .nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border: 1px solid rgba(0, 240, 255, 0.24);
+  border-radius: 10px;
+  background: rgba(0, 10, 14, 0.75);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: all 180ms ease;
+}
+
+.nav-link.active, .nav-link:hover, .nav-btn:hover {
+  border-color: rgba(0, 240, 255, 0.6);
+  background: rgba(0, 240, 255, 0.18);
+  color: var(--cyan);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  color: var(--amber);
+  font-size: 0.9rem;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 280px) 1fr minmax(240px, 280px);
+  gap: 18px;
+  align-items: start;
+  min-height: calc(100vh - 160px);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: inset 0 0 18px rgba(0, 255, 0, 0.08), 0 0 20px rgba(0, 240, 255, 0.08);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.left-panel, .right-panel {
+  min-height: 360px;
+}
+
+.panel-title {
+  color: var(--cyan);
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.24);
+  padding-bottom: 8px;
+}
+
+.file-list {
+  display: grid;
+  gap: 10px;
+}
+
+.file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(0, 240, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.file-name { color: var(--text); }
+.file-meta { color: var(--muted); font-size: 0.82rem; }
+
+.console-log {
+  flex: 1;
+  min-height: 260px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(0, 240, 255, 0.12);
+  border-radius: 16px;
+  padding: 12px;
+  overflow-y: auto;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.log-line { color: var(--green); margin-bottom: 10px; }
+.log-line.warn { color: var(--amber); }
+.log-line.alert { color: var(--red); }
+
+.login-box {
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px;
+  background: rgba(0, 10, 14, 0.95);
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  border-radius: 24px;
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.16);
+}
+
+.login-box p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.input-row {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.input-row input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(0, 240, 255, 0.18);
+  background: rgba(0, 0, 0, 0.4);
+  color: var(--text);
+  border-radius: 14px;
+  font: inherit;
+}
+
+.input-row button {
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  background: rgba(0, 240, 255, 0.14);
+  color: var(--text);
+  padding: 14px 18px;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.input-row button:hover {
+  background: rgba(0, 240, 255, 0.25);
+}
+
+.center-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+}
+
+.logo-wrap {
+  position: relative;
+  width: min(320px, 78vw);
+  aspect-ratio: 1;
+  perspective: 1200px;
+  animation: pulseGlow 3s ease-in-out infinite alternate;
+}
+
+.logo-3d {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: spin3d 9s linear infinite;
+}
+
+.logo-face {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(0, 240, 255, 0.9);
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(0, 255, 0, 0.18), rgba(0, 240, 255, 0.14));
+}
+
+.logo-core {
+  position: absolute;
+  inset: 14%;
+  border: 1.5px solid rgba(0, 255, 0, 0.92);
+  border-radius: 22px;
+  background: radial-gradient(circle, rgba(0, 255, 0, 0.16), rgba(0, 0, 0, 0.05));
+  display: grid;
+  place-items: center;
+  transform: translateZ(42px);
+}
+
+.center-badge {
+  margin-top: 24px;
+  padding: 8px 12px;
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  background: rgba(0, 0, 0, 0.72);
+  color: var(--cyan);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-radius: 12px;
+}
+
+.password-cracker {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(0, 240, 255, 0.18);
+  border-radius: 16px;
+}
+
+.password-cracker .pc-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.76rem;
+}
+
+.password-cracker .pc-password { color: var(--green); }
+.password-cracker .pc-status { color: var(--amber); }
+
+.password-cracker .bar {
+  height: 10px;
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.password-cracker .bar > span {
+  width: 0;
+  height: 100%;
+  display: block;
+  background: linear-gradient(90deg, var(--green), var(--cyan));
+  transition: width 300ms ease;
+}
+
+footer.bottombar {
+  display: flex;
+  align-items: center;
+  padding: 12px 18px;
+  gap: 12px;
+  border: 1px solid var(--border);
+  background: linear-gradient(90deg, rgba(0, 20, 24, 0.95), rgba(0, 10, 14, 0.9));
+}
+
+.ticker {
+  flex: 1;
+  overflow: hidden;
+}
+
+.ticker-track {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marquee 18s linear infinite;
+}
+
+@keyframes spin3d {
+  0% { transform: rotateX(-12deg) rotateY(0deg) rotateZ(0deg); }
+  50% { transform: rotateX(12deg) rotateY(180deg) rotateZ(1deg); }
+  100% { transform: rotateX(-12deg) rotateY(360deg) rotateZ(0deg); }
+}
+
+@keyframes pulseGlow {
+  from { filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.45)); }
+  to { filter: drop-shadow(0 0 24px rgba(0, 240, 255, 0.75)); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 980px) {
+  .main-grid { grid-template-columns: 1fr; }
+  .left-panel, .right-panel { min-height: auto; }
+}
+
+@media (max-width: 640px) {
+  .page-wrapper { padding: 12px; }
+  .topbar { flex-direction: column; align-items: flex-start; }
+  .page-nav { width: 100%; justify-content: flex-start; }
+  .input-row { gap: 10px; }
+}

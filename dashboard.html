@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISI Alpha Team Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+  <div class="page-wrapper">
+    <header class="topbar">
+      <div class="brand">
+        <span class="status">ISI ALPHA TEAM SECURE NODE</span>
+        <span class="accent">DASHBOARD</span>
+      </div>
+      <div class="page-nav">
+        <a class="nav-link active" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="messages.html">Messages</a>
+        <a class="nav-link" href="tracing.html">Tracing</a>
+        <a class="nav-link" href="datacenter.html">Data Center</a>
+        <a class="nav-link" href="terminal.html">Terminal</a>
+        <a class="nav-link" href="ISI%20SERVER.html">ISI SERVER</a>
+      </div>
+      <div class="stats">NODE ONLINE</div>
+    </header>
+
+    <main class="main-grid">
+      <aside class="panel left-panel">
+        <div class="panel-title">Mission Dashboard</div>
+        <div class="file-list">
+          <div class="file-item"><span class="file-name">Live probes</span> <span class="file-meta">18</span></div>
+          <div class="file-item"><span class="file-name">Secure links</span> <span class="file-meta">23</span></div>
+          <div class="file-item"><span class="file-name">Risk level</span> <span class="file-meta">Critical</span></div>
+          <div class="file-item"><span class="file-name">Nodes online</span> <span class="file-meta">46</span></div>
+        </div>
+      </aside>
+
+      <section class="panel center-stage">
+        <div class="panel-title">Core Systems</div>
+        <div class="file-list">
+          <div class="file-item"><span class="file-name">Operation Quetta</span> <span class="file-meta">Ready</span></div>
+          <div class="file-item"><span class="file-name">Encrypted channel</span> <span class="file-meta">Active</span></div>
+          <div class="file-item"><span class="file-name">Gateway latency</span> <span class="file-meta">18ms</span></div>
+          <div class="file-item"><span class="file-name">Power reserves</span> <span class="file-meta">94%</span></div>
+        </div>
+        <div class="console-log">
+          <div class="log-line warn">BRIEFING: FOLLOW SECURE ORDERS.</div>
+          <div class="log-line">Go to Quetta tomorrow morning at 8:00 AM.</div>
+          <div class="log-line">Everyone must report to the office at 7:30 AM.</div>
+          <div class="log-line">Keep the mobile tracing channel and data center monitoring active.</div>
+          <div class="log-line">Prioritize the safe route and stay connected through the secure node.</div>
+        </div>
+        <div class="center-badge">ALPHA COMMAND SUMMARY</div>
+      </section>
+
+      <aside class="panel right-panel">
+        <div class="panel-title">Quick Actions</div>
+        <div class="file-list">
+          <div class="file-item"><span class="file-name">Activate trace</span> <span class="file-meta">ENTER</span></div>
+          <div class="file-item"><span class="file-name">Lockdown node</span> <span class="file-meta">CTRL</span></div>
+          <div class="file-item"><span class="file-name">Dispatch drone</span> <span class="file-meta">ALT</span></div>
+          <div class="file-item"><span class="file-name">Override</span> <span class="file-meta">SPACE</span></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="bottombar">
+      <div class="ticker">
+        <div class="ticker-track">DASHBOARD ACTIVE // SECURE ACCESS GRANTED // QUEUE STABLE //</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function initMatrix() {
+      const canvas = document.getElementById('matrix');
+      const ctx = canvas.getContext('2d');
+      const fontSize = 14;
+      const columns = Math.floor(window.innerWidth / fontSize);
+      const rainDrops = Array.from({ length: columns }, () => Math.random() * window.innerHeight);
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      function draw() {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = 'rgba(0, 255, 0, 0.28)';
+        ctx.font = `${fontSize}px monospace`;
+        rainDrops.forEach((drop, index) => {
+          const text = String.fromCharCode(0x30A0 + Math.floor(Math.random() * 96));
+          const x = index * fontSize;
+          const y = drop * fontSize;
+          ctx.fillText(text, x, y);
+          rainDrops[index] = y > canvas.height && Math.random() > 0.975 ? 0 : drop + 1;
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+      window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+    }
+    initMatrix();
+  </script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISI Alpha Team Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+  <div class="page-wrapper">
+    <header class="topbar">
+      <div class="brand">
+        <span class="status">ISI ALPHA TEAM SECURE NODE</span>
+        <span class="accent">TERMINAL</span>
+      </div>
+      <div class="page-nav">
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="messages.html">Messages</a>
+        <a class="nav-link" href="tracing.html">Tracing</a>
+        <a class="nav-link" href="datacenter.html">Data Center</a>
+        <a class="nav-link active" href="terminal.html">Terminal</a>
+        <a class="nav-link" href="ISI%20SERVER.html">ISI SERVER</a>
+      </div>
+      <div class="stats">SYSTEM CONSOLE</div>
+    </header>
+
+    <main class="main-grid">
+      <aside class="panel left-panel">
+        <div class="panel-title">Terminal Console</div>
+        <div class="file-list">
+          <div class="file-item"><span class="file-name">/etc/passwd</span> <span class="file-meta">[r--]</span></div>
+          <div class="file-item"><span class="file-name">/var/log/auth.log</span> <span class="file-meta">[rw-]</span></div>
+          <div class="file-item"><span class="file-name">/usr/local/bin/exploit.sh</span> <span class="file-meta">[rwx]</span></div>
+          <div class="file-item"><span class="file-name">/opt/secure/config.yaml</span> <span class="file-meta">[r--]</span></div>
+          <div class="file-item"><span class="file-name">/home/operator/.ssh/id_rsa</span> <span class="file-meta">[r--]</span></div>
+        </div>
+      </aside>
+
+      <section class="panel center-stage">
+        <div class="panel-title">Password Cracker</div>
+        <div class="password-cracker">
+          <div class="pc-title"><span>Password Cracker</span><span id="pc-status" class="pc-status">idle</span></div>
+          <div class="pc-detail">Target: alpha.isi.gov.pk</div>
+          <div class="bar"><span id="pcProgress"></span></div>
+          <div class="pc-password">Trying: <span id="pcPassword">--</span></div>
+        </div>
+        <div id="terminal" class="console-log"></div>
+        <div class="terminal-input"><span id="promptTag">root@isi:~$</span><span id="typingLine"></span><span class="cursor">█</span></div>
+      </section>
+
+      <aside class="panel right-panel">
+        <div class="panel-title">Diagnostics</div>
+        <div class="file-list">
+          <div class="file-item"><span class="file-name">CPU Load</span> <span class="file-meta" id="cpuText">42%</span></div>
+          <div class="file-item"><span class="file-name">Memory</span> <span class="file-meta" id="memoryText">68%</span></div>
+          <div class="file-item"><span class="file-name">Network Uplink</span> <span class="file-meta" id="netText">81%</span></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="bottombar">
+      <div class="ticker">
+        <div class="ticker-track" id="tickerTrack">TERMINAL ACTIVE // DATA STREAM // SECURE SESSION //</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const terminal = document.getElementById('terminal');
+    const tickerTrack = document.getElementById('tickerTrack');
+    const cpuText = document.getElementById('cpuText');
+    const memoryText = document.getElementById('memoryText');
+    const netText = document.getElementById('netText');
+    const pcProgress = document.getElementById('pcProgress');
+    const pcPassword = document.getElementById('pcPassword');
+    const pcStatus = document.getElementById('pc-status');
+    const promptTag = document.getElementById('promptTag');
+    const typingLine = document.getElementById('typingLine');
+
+    const passwords = ['alpha1234','secure!2026','ISI_ALPHA!9','p@kistan#42','gammaCore$7','zeroDay!007','rootAccess##','override_88','alphaTeam!'];
+    const commands = ['scan --network --stealth','inject /usr/local/bin/exploit.sh','decrypt -k secure-matrix','route --via relay-zero','spoof --ip 0.0.0.0','sync --cache /opt/secure','monitor /var/log/auth.log','payload --deploy now','shell --execute /home/operator/.ssh/id_rsa'];
+    const logs = ['Initializing exploit vector...','Bypassing firewall layer 7...','Decrypting matrix keyframe: 45%','Routing through relay nodes...','IP trace masked: 0.00.0.0','Signal integrity: nominal','Beaconing to secure host...','Data cache sync complete','Packet loss below threshold'];
+    const hackerTyperText = `# ISI Alpha Team secure shell initialization\n` +
+      `import os, sys, time, random\n` +
+      `\n` +
+      `def initialize_gateway():\n` +
+      `    host = 'alpha.isi.gov.pk'\n` +
+      `    routes = ['relay-01', 'relay-03', 'relay-07']\n` +
+      `    for r in routes:\n` +
+      `        establish_link(r)\n` +
+      `    return True\n` +
+      `\n` +
+      `def establish_link(node):\n` +
+      `    print(f'link established -> {node}')\n` +
+      `    time.sleep(0.02)\n` +
+      `\n` +
+      `def breach_firewall():\n` +
+      `    keys = generate_keys()\n` +
+      `    if verify_keys(keys):\n` +
+      `        deploy_payload()\n` +
+      `\n` +
+      `def generate_keys():\n` +
+      `    return ['alpha1234', 'secure!2026', 'ISI_ALPHA!9', 'p@kistan#42']\n` +
+      `\n` +
+      `def verify_keys(keys):\n` +
+      `    for key in keys:\n` +
+      `        print(f'checking key -> {key}')\n` +
+      `        time.sleep(0.01)\n` +
+      `    return True\n` +
+      `\n` +
+      `def deploy_payload():\n` +
+      `    print('payload deployed successfully')\n` +
+      `\n` +
+      `if __name__ == '__main__':\n` +
+      `    initialize_gateway()\n` +
+      `    breach_firewall()\n` +
+      `    print('ACCESS GRANTED')\n`;
+    const hackerBuffer = hackerTyperText;
+    let passwordIndex = 0;
+    let logIndex = 0;
+    let currentSpeed = 70;
+    let typingTimer = null;
+    let overrideActive = false;
+    let typerPosition = 0;
+    let hackerLine = null;
+
+    function resizeCanvas(canvas, ctx) {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initMatrix() {
+      const canvas = document.getElementById('matrix');
+      const ctx = canvas.getContext('2d');
+      resizeCanvas(canvas, ctx);
+      const fontSize = 13;
+      const columns = Math.floor(canvas.width / fontSize);
+      const rainDrops = Array(columns).fill(0).map(() => Math.random() * canvas.height);
+      function draw() {
+        ctx.fillStyle = 'rgba(0,0,0,0.06)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.font = `${fontSize}px monospace`;
+        ctx.fillStyle = 'rgba(0,255,0,0.5)';
+        rainDrops.forEach((drop, i) => {
+          const text = String.fromCharCode(0x30A0 + Math.floor(Math.random() * 96));
+          const x = i * fontSize;
+          const y = drop * fontSize;
+          ctx.fillText(text, x, y);
+          rainDrops[i] = y > canvas.height && Math.random() > 0.975 ? 0 : drop + 1;
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+      window.addEventListener('resize', () => resizeCanvas(canvas, ctx));
+    }
+
+    function updateDiagnostics() {
+      const cpu = Math.max(15, Math.min(92, 35 + Math.random() * 24));
+      const memory = Math.max(20, Math.min(94, 58 + Math.random() * 18));
+      const network = Math.max(30, Math.min(98, 72 + Math.random() * 20));
+      cpuText.textContent = `${Math.round(cpu)}%`;
+      memoryText.textContent = `${Math.round(memory)}%`;
+      netText.textContent = `${Math.round(network)}%`;
+    }
+
+    function updatePasswordCracker() {
+      const pass = passwords[passwordIndex];
+      const progress = Math.round(((passwordIndex + 1) / passwords.length) * 100);
+      pcPassword.textContent = pass;
+      pcProgress.style.width = `${progress}%`;
+      pcStatus.textContent = 'cracking';
+      const line = document.createElement('div');
+      line.className = 'log-line';
+      line.textContent = `cracking password: ${pass}`;
+      terminal.appendChild(line);
+      terminal.scrollTop = terminal.scrollHeight;
+      passwordIndex = (passwordIndex + 1) % passwords.length;
+      if (passwordIndex === 0) {
+        const doneLine = document.createElement('div');
+        doneLine.className = 'log-line warn';
+        doneLine.textContent = 'password cracker cycle complete, cycling keys...';
+        terminal.appendChild(doneLine);
+        terminal.scrollTop = terminal.scrollHeight;
+      }
+    }
+
+    function typeHackerChar() {
+      if (!hackerLine) {
+        hackerLine = document.createElement('div');
+        hackerLine.className = 'log-line';
+        terminal.appendChild(hackerLine);
+      }
+      if (typerPosition >= hackerBuffer.length) {
+        typerPosition = 0;
+      }
+      const nextChar = hackerBuffer.charAt(typerPosition++);
+      if (nextChar === '\n') {
+        hackerLine = document.createElement('div');
+        hackerLine.className = 'log-line';
+        terminal.appendChild(hackerLine);
+      } else {
+        hackerLine.textContent += nextChar;
+      }
+      terminal.scrollTop = terminal.scrollHeight;
+    }
+
+    function handleHackerTyping(event) {
+      if (event.key.length === 1 || event.key === 'Enter') {
+        typeHackerChar();
+      }
+    }
+
+    function typeNextLog() {
+      if (logIndex >= logs.length) logIndex = 0;
+      const message = logs[logIndex];
+      const command = commands[logIndex];
+      const line = document.createElement('div');
+      line.className = 'log-line';
+      terminal.appendChild(line);
+      let i = 0;
+      const speed = overrideActive ? 18 : currentSpeed;
+      typingLine.textContent = '';
+      promptTag.textContent = 'root@isi:~$';
+      const promptInterval = setInterval(() => {
+        if (i <= command.length) {
+          typingLine.textContent = ` ${command.slice(0, i)}`;
+          i++;
+        } else {
+          clearInterval(promptInterval);
+          const outputInterval = setInterval(() => {
+            if (i <= command.length + message.length + 2) {
+              const visible = i - command.length;
+              line.textContent = `${command} ${message.slice(0, visible)}`;
+              i++;
+            } else {
+              clearInterval(outputInterval);
+              terminal.scrollTop = terminal.scrollHeight;
+              logIndex++;
+              typingTimer = setTimeout(typeNextLog, overrideActive ? 300 : 900);
+            }
+          }, speed);
+        }
+      }, speed);
+    }
+
+    function startLogs() {
+      clearTimeout(typingTimer);
+      typeNextLog();
+    }
+
+    function updateTicker() {
+      const messages = ['SECURE SESSION ACTIVE', 'NETWORK VECTOR STABLE', 'TRACE CHANNEL LIVE', 'DATA STREAM NORMAL'];
+      tickerTrack.textContent = `// ${messages[Math.floor(Math.random() * messages.length)]} // ${messages[Math.floor(Math.random() * messages.length)]} //`;
+    }
+
+    function playBeep() {
+      try {
+        const audio = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(880, audio.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(440, audio.currentTime + 0.09);
+        gain.gain.setValueAtTime(0.006, audio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.1);
+        osc.connect(gain);
+        gain.connect(audio.destination);
+        osc.start();
+        osc.stop(audio.currentTime + 0.1);
+      } catch (error) {
+        console.log('Audio unavailable', error);
+      }
+    }
+
+    function triggerOverride() {
+      overrideActive = true;
+      pcStatus.textContent = 'override initiated';
+      playBeep();
+      setTimeout(() => { overrideActive = false; pcStatus.textContent = 'cracking'; }, 2200);
+    }
+
+    document.addEventListener('keydown', handleHackerTyping);
+    setInterval(updateDiagnostics, 450);
+    setInterval(updatePasswordCracker, 5200);
+    setInterval(updateTicker, 5000);
+    updateDiagnostics();
+    updatePasswordCracker();
+    updateTicker();
+    initMatrix();
+    startLogs();
+  </script>
+</body>
+</html>

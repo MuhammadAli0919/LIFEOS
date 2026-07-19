@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISI Alpha Team Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+  <div class="page-wrapper">
+    <header class="topbar">
+      <div class="brand">
+        <span class="status">ISI ALPHA TEAM SECURE NODE</span>
+        <span class="accent">LOGIN PORTAL</span>
+      </div>
+      <div class="stats">WEB ACCESS RESTRICTED</div>
+    </header>
+
+    <main class="main-grid">
+      <section class="panel center-stage login-box">
+        <div class="panel-title">Secure Login</div>
+        <p>Access to the Alpha Team network requires operator authentication. Enter the passcode and proceed to the secret command center.</p>
+        <div class="input-row">
+          <input type="text" value="ALPHA-07" readonly />
+          <input id="passcodeInput" type="password" placeholder="Enter Passcode" />
+          <button id="loginEnterBtn">ENTER NODE</button>
+        </div>
+        <div id="loginStatus" style="color: var(--muted); font-size: 0.9rem; letter-spacing: 0.08em;">Authorized personnel only.</div>
+      </section>
+    </main>
+
+    <footer class="bottombar">
+      <div class="ticker">
+        <div class="ticker-track">LOGIN REQUIRED // SECURE CHANNEL ACTIVE // ISI ALPHA TEAM //</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const loginEnterBtn = document.getElementById('loginEnterBtn');
+    const passcodeInput = document.getElementById('passcodeInput');
+    const loginStatus = document.getElementById('loginStatus');
+
+    loginEnterBtn.addEventListener('click', () => {
+      loginStatus.textContent = 'Authenticating...';
+      setTimeout(() => {
+        loginStatus.textContent = 'Access granted. Redirecting...';
+        window.location.href = 'dashboard.html';
+      }, 700);
+    });
+
+    function initMatrix() {
+      const canvas = document.getElementById('matrix');
+      const ctx = canvas.getContext('2d');
+      const fontSize = 14;
+      const columns = Math.floor(window.innerWidth / fontSize);
+      const rainDrops = Array.from({ length: columns }, () => Math.random() * window.innerHeight);
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      function draw() {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = 'rgba(0, 255, 0, 0.35)';
+        ctx.font = `${fontSize}px monospace`;
+
+        for (let i = 0; i < rainDrops.length; i++) {
+          const text = String.fromCharCode(0x30A0 + Math.floor(Math.random() * 96));
+          const x = i * fontSize;
+          const y = rainDrops[i] * fontSize;
+          ctx.fillText(text, x, y);
+          rainDrops[i] = y > canvas.height && Math.random() > 0.975 ? 0 : rainDrops[i] + 1;
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+      window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+    }
+    initMatrix();
+  </script>
+</body>
+</html>
